@@ -4,7 +4,7 @@ Subject: Remove share to Liandi community feature
 This patch removes the "Share to Liandi" menu item from breadcrumb.
 
 diff --git a/app/src/protyle/breadcrumb/index.ts b/app/src/protyle/breadcrumb/index.ts
-index 2bbb578..22138e9 100644
+index 202bf77..d609c25 100644
 --- a/app/src/protyle/breadcrumb/index.ts
 +++ b/app/src/protyle/breadcrumb/index.ts
 @@ -39,7 +39,6 @@ import {getGlobalBreadcrumb, isBreadcrumbNotebookAvailable, type GlobalBreadcrum
@@ -12,10 +12,10 @@ index 2bbb578..22138e9 100644
  import {listIndent, listOutdent} from "../wysiwyg/list";
  import {improveBreadcrumbAppearance} from "./appearance";
 -import {getCloudURL} from "../../config/util/about";
- import {decodeHTML, escapeAttr, escapeAriaLabel, escapeHtml, escapeSearchHighlight} from "../../util/escape";
+ import {escapeAttr, escapeAriaLabel} from "../../util/escape";
+ import {breadcrumbItemContents} from "./item";
  import {refreshUndoButtons} from "../undo/globalUndo";
- import {getAllEditor} from "../../layout/getAll";
-@@ -1078,25 +1077,6 @@ ${isMobile() ? `<button class="block__icon fn__flex-center ariaLabel" data-type=
+@@ -1080,25 +1079,6 @@ ${isMobile() ? `<button class="${menuButtonClass}" data-type="command-panel" dat
                                  }
                              }
                          }).element);
